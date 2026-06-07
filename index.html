@@ -1,256 +1,552 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>1142 - AI Product Factory & Venture Lab</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Orbitron & VT323 -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
-    <style>
-        /* Cyberpunk Theme Styles */
-        body {
-            background-color: #000000;
-            color: #00ffff;
-            font-family: 'Orbitron', 'VT323', monospace;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            padding-top: 80px; /* Add padding to prevent content from being hidden by the fixed banner */
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1142 — One Call. One Insider. Unlock the Other Side.</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Syne:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-        /* Typewriter Animation */
-        .typewriter h1 {
-            overflow: hidden;
-            border-right: .15em solid #00ffff;
-            white-space: nowrap;
-            margin: 0 auto;
-            letter-spacing: .15em;
-            animation: 
-                typing 3.5s steps(40, end),
-                blink-caret .75s step-end infinite;
-        }
-        @keyframes typing { from { width: 0 } to { width: 100% } }
-        @keyframes blink-caret { from, to { border-color: transparent } 50% { border-color: #00ffff; } }
-        
-        /* Nav Link Hover Effect */
-        .nav-link {
-            transition: all 0.3s ease;
-            position: relative;
-            text-decoration: none;
-        }
-        .nav-link:hover {
-            color: #ffffff;
-            text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
-        }
-        .nav-link::before { content: '['; position: absolute; left: -15px; opacity: 0; transition: all 0.3s ease; }
-        .nav-link::after { content: ']'; position: absolute; right: -15px; opacity: 0; transition: all 0.3s ease; }
-        .nav-link:hover::before, .nav-link:hover::after { opacity: 1; }
-        
-        /* Content Block Styling */
-        .content-block {
-            border: 1px solid #00ffff;
-            padding: 2rem;
-            background-color: rgba(0, 255, 255, 0.05);
-            box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
-        }
-        
-        /* Button Styling */
-        .terminal-button {
-            border: 1px solid #00ffff;
-            color: #00ffff;
-            padding: 0.75rem 1.5rem;
-            transition: all 0.3s ease;
-            font-size: 1.1rem;
-            background-color: transparent;
-        }
-        .terminal-button:hover {
-            background-color: #00ffff;
-            color: #000000;
-            box-shadow: 0 0 20px #00ffff;
-        }
+  :root {
+    --black: #0a0a08;
+    --white: #f5f3ee;
+    --cream: #ede9e0;
+    --orange: #d4521a;
+    --orange-light: #f2d5c4;
+    --gray: #6b6860;
+    --border: rgba(10,10,8,0.12);
+  }
 
-        /* Application Form Overlay */
-        #apply-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.95);
-            z-index: 50;
-            /* The 'display: flex' property is now controlled by Tailwind classes */
-            align-items: center;
-            justify-content: center;
-            overflow-y: auto;
-            transition: opacity 0.3s ease;
-        }
-        .form-input {
-            background-color: transparent;
-            border: 1px solid #00ffff;
-            color: #00ffff;
-            padding: 0.75rem;
-            width: 100%;
-            font-family: 'VT323', monospace;
-            font-size: 1.2rem;
-        }
-        .form-input:focus {
-            outline: none;
-            box-shadow: 0 0 10px #00ffff;
-        }
-    </style>
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--black);
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 2.5rem;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--black);
+    text-decoration: none;
+  }
+
+  .nav-cta {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: var(--black);
+    border: none;
+    padding: 0.6rem 1.4rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--orange); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 2.5rem 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 2rem;
+    height: 1px;
+    background: var(--orange);
+  }
+
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--black);
+    margin-bottom: 2rem;
+    max-width: 850px;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--orange);
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--gray);
+    max-width: 560px;
+    margin-bottom: 3rem;
+    line-height: 1.8;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: var(--black);
+    border: none;
+    padding: 1rem 2rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--orange); }
+
+  .btn-secondary {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .btn-secondary:hover { color: var(--black); border-color: var(--black); }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  /* STATS */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stat {
+    padding: 3rem 2.5rem;
+    border-right: 1px solid var(--border);
+  }
+  .stat:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.5rem;
+    color: var(--black);
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray);
+  }
+
+  /* SECTION */
+  section {
+    padding: 6rem 2.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--black);
+    margin-bottom: 1.5rem;
+    max-width: 700px;
+  }
+
+  .section-body {
+    font-size: 1.05rem;
+    color: var(--gray);
+    max-width: 580px;
+    line-height: 1.9;
+  }
+
+  /* HOW IT WORKS */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 0;
+    border: 1px solid var(--border);
+    margin-top: 4rem;
+  }
+
+  .step {
+    padding: 2.5rem;
+    border-right: 1px solid var(--border);
+    position: relative;
+  }
+  .step:last-child { border-right: none; }
+
+  .step-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--orange);
+    margin-bottom: 1rem;
+  }
+
+  .step-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    color: var(--black);
+    margin-bottom: 0.75rem;
+  }
+
+  .step-body {
+    font-size: 0.95rem;
+    color: var(--gray);
+    line-height: 1.8;
+  }
+
+  /* PROOF */
+  .proof-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .proof-card {
+    background: var(--cream);
+    padding: 2rem;
+    border-left: 3px solid var(--orange);
+  }
+
+  .proof-quote {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: var(--black);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+
+  .proof-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--gray);
+    text-transform: uppercase;
+  }
+
+  /* ABOUT */
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  @media (max-width: 700px) {
+    .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+    nav { padding: 1rem 1.25rem; }
+    .hero { padding: 7rem 1.25rem 3rem; }
+    section { padding: 4rem 1.25rem; }
+    .stat { padding: 2rem 1.25rem; }
+    .step { border-right: none; border-bottom: 1px solid var(--border); }
+    .step:last-child { border-bottom: none; }
+  }
+
+  .about-text p {
+    color: var(--gray);
+    line-height: 1.9;
+    margin-bottom: 1rem;
+  }
+
+  .about-facts {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .fact {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .fact:last-child { border-bottom: none; }
+
+  .fact-icon {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--orange);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    min-width: 80px;
+    padding-top: 0.1rem;
+  }
+
+  .fact-text {
+    font-size: 0.95rem;
+    color: var(--black);
+    line-height: 1.6;
+  }
+
+  /* CTA BLOCK */
+  .cta-block {
+    background: var(--black);
+    padding: 6rem 2.5rem;
+    text-align: center;
+  }
+
+  .cta-block .section-title {
+    color: var(--white);
+    max-width: 700px;
+    margin: 0 auto 1.5rem;
+  }
+
+  .cta-block .section-body {
+    color: rgba(245,243,238,0.55);
+    margin: 0 auto 3rem;
+  }
+
+  .btn-white {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--white);
+    border: none;
+    padding: 1rem 2.5rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-white:hover { background: var(--orange); color: var(--white); }
+
+  /* FOOTER */
+  footer {
+    padding: 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--black);
+  }
+
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--gray);
+    letter-spacing: 0.05em;
+  }
+
+  /* ANIM */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-tag { animation: fadeUp 0.6s ease both; }
+  .hero-title { animation: fadeUp 0.6s 0.1s ease both; }
+  .hero-sub { animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-actions { animation: fadeUp 0.6s 0.3s ease both; }
+</style>
 </head>
-<body class="p-6 md:p-12">
+<body>
 
-    <!-- Fixed Top Banner -->
-    <div class="fixed top-0 left-0 right-0 bg-black border-b border-cyan-500/50 h-20 flex items-center justify-between px-6 md:px-12 z-40">
-        <a href="#" class="flex items-center space-x-4">
-            <img src="https://i.imgur.com/eMwEXiT.jpg" alt="1142 Logo" class="h-10 w-auto">
-            <span class="text-xl font-bold text-white">1142.AI</span>
-        </a>
-        <button id="apply-banner-btn" class="terminal-button">Apply Now</button>
+<nav>
+  <a href="#" class="nav-logo">1142</a>
+  <a href="mailto:f@1142.fr" class="nav-cta">Get started</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">China × Europe · AI Trade Network</div>
+  <h1 class="hero-title">One call. One insider.<br><em>Unlock the other side.</em></h1>
+  <p class="hero-sub">No reports. No consultants. No middlemen. Just one real person, one hour, telling you the truth about the market you want to enter — and helping you act on it.</p>
+  <div class="hero-actions">
+    <a href="mailto:f@1142.fr" class="btn-primary">Book a call — from €88</a>
+    <a href="#how" class="btn-secondary">How it works</a>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="stats">
+  <div class="stat">
+    <span class="stat-num">€88</span>
+    <span class="stat-label">First call, fixed price</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">1h</span>
+    <span class="stat-label">Real answers, real time</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">2</span>
+    <span class="stat-label">Markets bridged: CN + EU</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">6</span>
+    <span class="stat-label">Languages spoken</span>
+  </div>
+</div>
+
+<hr class="divider">
+
+<section id="how">
+  <div class="section-tag">How it works</div>
+  <h2 class="section-title">Out here, the bridge is a person — not a PDF.</h2>
+  <p class="section-body">Most market entry services sell you a report written by someone who has never set foot in your target market. 1142 connects you directly to people who live there, work there, and know the real story.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01 — Tell us</div>
+      <div class="step-title">What you need</div>
+      <p class="step-body">Entering France? Finding Chinese suppliers? Registering a company? Collecting leads at a trade show? Tell us the one thing you need done.</p>
     </div>
-
-    <!-- Application Form Overlay - Added 'flex' class to be used when 'hidden' is removed -->
-    <div id="apply-overlay" class="hidden flex">
-        <button id="close-overlay-btn" class="absolute top-8 right-8 text-4xl text-white hover:text-cyan-400">&times;</button>
-        <div class="w-full max-w-2xl p-8 space-y-6">
-            <h2 class="text-3xl md:text-4xl font-bold text-white text-center">// Join Cohort #01</h2>
-            <form class="space-y-6">
-                <input type="text" placeholder="NAME" class="form-input" required>
-                <input type="email" placeholder="EMAIL" class="form-input" required>
-                <input type="text" placeholder="LINKS (GITHUB/LINKEDIN)" class="form-input">
-                <textarea placeholder="PROJECT IDEA (OPTIONAL)" class="form-input" rows="5"></textarea>
-                <button type="submit" class="terminal-button w-full">SUBMIT_APPLICATION</button>
-            </form>
-        </div>
+    <div class="step">
+      <div class="step-num">02 — We match</div>
+      <div class="step-title">A real insider</div>
+      <p class="step-body">We connect you with someone on the ground — not a consultant, not an agency. A founder, operator, or fixer who has done exactly what you need.</p>
     </div>
-
-    <div class="max-w-7xl mx-auto space-y-16 md:space-y-24">
-        <main>
-            <!-- Hero Section -->
-            <section id="hero" class="text-center my-24">
-                <div class="typewriter inline-block">
-                    <h1 class="text-3xl md:text-5xl font-bold text-white">SYSTEM.READY — 1142.AI/FACTORY</h1>
-                </div>
-            </section>
-
-            <!-- About Section -->
-            <section id="about" class="content-block text-center">
-                <h2 class="text-2xl font-bold text-white mb-4">// Section 01: About</h2>
-                <p class="text-xl leading-relaxed max-w-3xl mx-auto">1142 is an AI Product Factory & Venture Lab. We ship 11 MVPs in 11 days. Inspired by 42, reborn for the AI era.</p>
-            </section>
-
-            <!-- Factory Method Section -->
-            <section id="method" class="content-block space-y-8">
-                <h2 class="text-2xl font-bold text-white">// Section 02: Factory Method</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
-                    <div class="border border-cyan-500/50 p-4"><strong>Day 1-3:</strong> Idea Generation</div>
-                    <div class="border border-cyan-500/50 p-4"><strong>Day 4-6:</strong> Landing Pages</div>
-                    <div class="border border-cyan-500/50 p-4"><strong>Day 7-9:</strong> Pricing Tests</div>
-                    <div class="border border-cyan-500/50 p-4"><strong>Day 10-11:</strong> Focus & Delivery</div>
-                </div>
-                <div>
-                    <h3 class="text-xl font-bold text-white text-center mb-4">> Tooling Stack</h3>
-                    <p class="text-center text-lg text-gray-400">Google AI Studio / Vercel / n8n / Stripe / AWS / Runway</p>
-                </div>
-            </section>
-
-            <!-- Tracks Section -->
-            <section id="tracks" class="content-block">
-                <h2 class="text-2xl font-bold text-white text-center mb-8">// Section 03: Tracks</h2>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div class="border border-cyan-500/50 p-6">
-                        <h3 class="text-xl font-bold text-white mb-2">> Consumer Track</h3>
-                        <p class="text-gray-400">Wedding, Biography, Memory preservation. Personal AI experiences for life's moments.</p>
-                    </div>
-                    <div class="border border-cyan-500/50 p-6">
-                        <h3 class="text-xl font-bold text-white mb-2">> Creator Track</h3>
-                        <p class="text-gray-400">AI-generated shorts, Intellectual Property, Brand Kits. Empowering the next wave of creators.</p>
-                    </div>
-                    <div class="border border-cyan-500/50 p-6">
-                        <h3 class="text-xl font-bold text-white mb-2">> Business Track</h3>
-                        <p class="text-gray-400">Intelligent tools and automated services. Building the future of AI-powered business operations.</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Apply Section -->
-            <section id="apply" class="text-center content-block">
-                <h2 class="text-2xl font-bold text-white mb-6">// Section 04: Apply</h2>
-                <p class="text-lg mb-8">Join Cohort #01. Paris / Remote.</p>
-                <button id="apply-main-btn" class="terminal-button">Apply Now</button>
-            </section>
-        </main>
-        
-        <!-- Footer -->
-        <footer class="text-gray-400 border-t border-gray-800 pt-16 pb-8">
-            <div class="max-w-7xl mx-auto px-4">
-                <div class="grid grid-cols-2 md:grid-cols-6 gap-8 text-base">
-                    <!-- Column 1: Address and Socials -->
-                    <div class="col-span-2 mb-8 md:mb-0">
-                        <div class="flex items-center space-x-4 mb-4">
-                            <img src="https://i.imgur.com/eMwEXiT.jpg" alt="1142 Logo" class="h-12 w-auto">
-                            <span class="text-xl font-bold text-white">1142</span>
-                        </div>
-                        <p>75011 Paris</p>
-                        <div class="flex space-x-4 mt-4 text-xl">
-                            <a href="#" class="nav-link" title="Twitter">Tw</a>
-                            <a href="#" class="nav-link" title="Facebook">Fb</a>
-                            <a href="#" class="nav-link" title="LinkedIn">In</a>
-                            <a href="#" class="nav-link" title="Medium">Md</a>
-                        </div>
-                    </div>
-                    
-                    <!-- Other Columns -->
-                    <div class="space-y-4"><h3 class="font-bold text-white uppercase tracking-widest">Factory</h3><a href="#" class="block nav-link">About</a><a href="#" class="block nav-link">Method</a><a href="#" class="block nav-link">Tracks</a></div>
-                    <div class="space-y-4"><h3 class="font-bold text-white uppercase tracking-widest">Community</h3><a href="#" class="block nav-link">Discord</a><a href="#" class="block nav-link">Events</a><a href="#" class="block nav-link">Alumni</a></div>
-                    <div class="space-y-4"><h3 class="font-bold text-white uppercase tracking-widest">Company</h3><a href="#" class="block nav-link">Contact</a><a href="#" class="block nav-link">Press</a><a href="#" class="block nav-link">Partners</a></div>
-                    <div class="space-y-4"><h3 class="font-bold text-white uppercase tracking-widest">Legal</h3><a href="#" class="block nav-link">Privacy</a><a href="#" class="block nav-link">Terms</a></div>
-                </div>
-                
-                <div class="mt-16 pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center text-sm">
-                    <p>© 2025 1142.fr - All rights reserved</p>
-                    <div class="flex space-x-6 mt-4 md:mt-0">
-                        <a href="#" class="nav-link">Legal Mentions</a>
-                        <a href="#" class="nav-link">Site map</a>
-                    </div>
-                </div>
-            </div>
-        </footer>
+    <div class="step">
+      <div class="step-num">03 — One hour</div>
+      <div class="step-title">Real answers</div>
+      <p class="step-body">One call. One person. The truth about your market — including what the reports won't tell you. Then act on it.</p>
     </div>
+  </div>
+</section>
 
-    <script>
-        // Wrap the script in an event listener to ensure the page is fully loaded before the script runs.
-        document.addEventListener('DOMContentLoaded', function() {
-            const applyOverlay = document.getElementById('apply-overlay');
-            const applyBannerBtn = document.getElementById('apply-banner-btn');
-            const applyMainBtn = document.getElementById('apply-main-btn');
-            const closeOverlayBtn = document.getElementById('close-overlay-btn');
+<hr class="divider">
 
-            const openOverlay = () => {
-                if(applyOverlay) applyOverlay.classList.remove('hidden');
-            };
+<section>
+  <div class="section-tag">Who it's for</div>
+  <h2 class="section-title">Built for the ones who move first.</h2>
 
-            const closeOverlay = () => {
-                if(applyOverlay) applyOverlay.classList.add('hidden');
-            };
+  <div class="proof-grid">
+    <div class="proof-card">
+      <p class="proof-quote">"I needed to know if Station F was right for my company before spending months applying. One call saved me the wrong six months."</p>
+      <div class="proof-meta">EU founder · Station F consultation</div>
+    </div>
+    <div class="proof-card">
+      <p class="proof-quote">"No one could tell me what the actual customs process looked like in France. 1142 found me someone who had done it 20 times."</p>
+      <div class="proof-meta">CN brand · EU market entry</div>
+    </div>
+  </div>
+</section>
 
-            // Check if the buttons exist before adding listeners to prevent errors
-            if (applyBannerBtn) {
-                applyBannerBtn.addEventListener('click', openOverlay);
-            }
-            if (applyMainBtn) {
-                applyMainBtn.addEventListener('click', openOverlay);
-            }
-            if (closeOverlayBtn) {
-                closeOverlayBtn.addEventListener('click', closeOverlay);
-            }
-        });
-    </script>
+<hr class="divider">
+
+<section>
+  <div class="about-inner">
+    <div class="about-text">
+      <div class="section-tag">About</div>
+      <h2 class="section-title">Built by someone who crossed the bridge.</h2>
+      <p>1142 was founded by Feng, a solo founder who has lived and built on both sides of the China–Europe divide — in Shenzhen, Shanghai, and Paris.</p>
+      <p>After years of watching founders waste money on useless reports and miss opportunities because they couldn't find the right person to call, she built 1142: a network of real insiders who help you move, not just plan.</p>
+      <p>1142 is also the founding platform of the Sino-French AI Trade Association, registered in Paris in May 2025.</p>
+    </div>
+    <div class="about-facts">
+      <div class="fact">
+        <div class="fact-icon">Selected</div>
+        <div class="fact-text">Station F (Paris) · NVIDIA Inception · Google Gemini API Sprint</div>
+      </div>
+      <div class="fact">
+        <div class="fact-icon">Languages</div>
+        <div class="fact-text">Mandarin, Cantonese, Teochew, English, French, Japanese</div>
+      </div>
+      <div class="fact">
+        <div class="fact-icon">Based in</div>
+        <div class="fact-text">Shanghai (Pudong) · Paris · Remote-first</div>
+      </div>
+      <div class="fact">
+        <div class="fact-icon">Network</div>
+        <div class="fact-text">Founders, operators, and fixers across France, China, and 10+ EU markets</div>
+      </div>
+      <div class="fact">
+        <div class="fact-icon">Founded</div>
+        <div class="fact-text">2024 · Solo · No VC · Profitable from day one</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-block">
+  <h2 class="section-title">Stop planning. Start crossing.</h2>
+  <p class="section-body">Your first call is €88. One hour. One insider. The truth about your market — and what to do next.</p>
+  <a href="mailto:f@1142.fr" class="btn-white">Book your first call</a>
+</div>
+
+<footer>
+  <div class="footer-logo">1142.fr</div>
+  <div class="footer-copy">© 2026 1142 · Sino-French AI Trade Association · Paris × Shanghai</div>
+</footer>
 
 </body>
 </html>
-
